@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div id="todo-app" class="container">
+    <header class="app-header">
+        <h1>나만의 To-Do List 📝</h1>
+    </header>
+
+    <section class="todo-input-section">
+        <input
+                type="text"
+                placeholder="새로운 할 일을 입력하세요..."
+                class="todo-input"
+                id="todo-input"
+        >
+        <button
+                class="add-button"
+                id="add-button"
+        >
+            추가
+        </button>
+    </section>
+
+    <section class="todo-list-section">
+        <ul class="todo-list" id="todo-list">
+            <p id="empty-message" class="empty-message">
+                아직 할 일이 없어요! 새로운 할 일을 추가해 보세요.
+            </p>
+        </ul>
+    </section>
+</div>
+
+<script>
+    // DOM 요소들을 가져옵니다.
+    const todoInput = document.getElementById('todo-input');
+    const addButton = document.getElementById('add-button');
+    const todoList = document.getElementById('todo-list');
+    const emptyMessage = document.getElementById('empty-message');
+
+    // To-Do 데이터 배열 (초기에는 비어있음)
+    let todos = [];
+
+    // **********************************************
+    // 1. 목록 렌더링 함수
+    // **********************************************
+    function renderTodos() {
+        // 1. 기존 목록 초기화
+        todoList.innerHTML = '';
+
+        // 2. 항목이 없을 경우 메시지 표시
+        if (todos.length === 0) {
+            emptyMessage.style.display = 'block';
+            return;
+        } else {
+            emptyMessage.style.display = 'none';
+        }
+
+        // 3. To-Do 배열을 순회하며 HTML 요소 생성
+        todos.forEach((todo, index) => {
+            const li = document.createElement('li');
+            li.className = `todo-item ${todo.completed ? 'completed' : ''}`;
+            li.dataset.index = index; // 항목의 인덱스를 데이터 속성으로 저장
+
+            li.innerHTML = `
+                <div class="todo-content-group">
+                    <input
+                        type="checkbox"
+                        id="todo-check-${index}"
+                        class="todo-checkbox"
+                        ${todo.completed ? 'checked' : ''}
+                        onchange="toggleCompletion(${index})"
+                    >
+                    <label
+                        for="todo-check-${index}"
+                        class="todo-content"
+                    >
+                        ${todo.content}
+                    </label>
+                </div>
+                <button
+                    class="delete-button"
+                    onclick="deleteTodo(${index})"
+                >
+                    ❌
+                </button>
+            `;
+
+            todoList.appendChild(li);
+        });
+    }
+
+    // **********************************************
+    // 2. To-Do 추가 함수 (Create)
+    // **********************************************
+    function addTodo() {
+        const content = todoInput.value.trim();
+
+        if (content) {
+            // 새로운 To-Do 객체 생성
+            const newTodo = {
+                content: content,
+                completed: false // 초기에는 완료되지 않은 상태
+            };
+
+            // 배열에 추가
+            todos.push(newTodo);
+
+            // 입력 필드 초기화
+            todoInput.value = '';
+
+            // 목록 다시 그리기
+            renderTodos();
+        } else {
+            alert('할 일 내용을 입력해 주세요!');
+        }
+    }
+
+    // **********************************************
+    // 3. To-Do 완료/미완료 토글 함수 (Update)
+    // **********************************************
+    function toggleCompletion(index) {
+        // 해당 인덱스의 completed 상태를 반전시킵니다.
+        todos[index].completed = !todos[index].completed;
+
+        // 목록 다시 그리기
+        renderTodos();
+    }
+
+    // **********************************************
+    // 4. To-Do 삭제 함수 (Delete)
+    // **********************************************
+    function deleteTodo(index) {
+        // 해당 인덱스의 항목을 배열에서 제거합니다.
+        todos.splice(index, 1);
+
+        // 목록 다시 그리기
+        renderTodos();
+    }
+
+    // **********************************************
+    // 5. 이벤트 리스너 연결
+    // **********************************************
+    addButton.addEventListener('click', addTodo);
+
+    // 엔터 키 입력 처리
+    todoInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+            addTodo();
+        }
+    });
+
+    // 초기 로딩 시 목록을 그립니다.
+    renderTodos();
+</script>
+</body>
+</html>
+
+
+

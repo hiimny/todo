@@ -1,0 +1,145 @@
+/* style.css */
+
+/* 기본적인 페이지 설정 */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f4f9;
+    display: flex;
+    justify-content: center;
+    padding: 50px 20px;
+    margin: 0;
+}
+
+/* 전체 컨테이너 */
+.container {
+    background: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 550px;
+}
+
+/* 헤더 스타일 */
+.app-header h1 {
+    text-align: center;
+    color: #2c3e50;
+    margin-bottom: 30px;
+    font-size: 28px;
+    border-bottom: 2px solid #ecf0f1;
+    padding-bottom: 10px;
+}
+
+/* 입력 섹션 */
+.todo-input-section {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.todo-input {
+    flex-grow: 1;
+    padding: 12px;
+    border: 1px solid #bdc3c7;
+    border-radius: 6px;
+    font-size: 16px;
+    transition: border-color 0.3s;
+}
+
+.todo-input:focus {
+    border-color: #3498db;
+    outline: none;
+}
+
+.add-button {
+    padding: 12px 20px;
+    background-color: #2ecc71; /* 에메랄드 그린 */
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.add-button:hover {
+    background-color: #27ae60;
+}
+
+/* 목록 섹션 */
+.todo-list {
+    list-style: none;
+    padding: 0;
+}
+
+.todo-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    margin-bottom: 10px;
+    background-color: #fcfcfc;
+    border: 1px solid #ecf0f1;
+    border-left: 6px solid #3498db; /* 파란색으로 미완료 표시 */
+    border-radius: 6px;
+    transition: background-color 0.3s;
+}
+
+.todo-content-group {
+    display: flex;
+    align-items: center;
+    flex-grow: 1;
+}
+
+.todo-checkbox {
+    width: 20px;
+    height: 20px;
+    margin-right: 15px;
+    cursor: pointer;
+}
+
+.todo-content {
+    font-size: 17px;
+    color: #34495e;
+    word-break: break-all;
+    user-select: none; /* 텍스트 선택 방지 */
+}
+
+/* 완료된 항목 스타일 */
+.todo-item.completed {
+    background-color: #f0fdf7; /* 연한 민트 배경 */
+    border-left-color: #2ecc71; /* 완료는 녹색으로 표시 */
+}
+
+.todo-item.completed .todo-content {
+    text-decoration: line-through;
+    color: #95a5a6; /* 회색 텍스트 */
+}
+
+/* 삭제 버튼 */
+.delete-button {
+    background: none;
+    border: none;
+    color: #e74c3c; /* 빨간색 */
+    cursor: pointer;
+    font-size: 22px;
+    padding: 5px;
+    margin-left: 15px;
+    opacity: 0.7;
+    transition: opacity 0.3s;
+}
+
+.delete-button:hover {
+    opacity: 1;
+}
+
+/* 목록이 비어 있을 때 메시지 */
+.empty-message {
+    text-align: center;
+    color: #95a5a6;
+    padding: 30px;
+    font-style: italic;
+    border: 1px dashed #ecf0f1;
+    border-radius: 6px;
+}
